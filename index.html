@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-top: 0;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 8px;
+        }
+
+        #taskInput {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            border: none;
+            border-radius: 6px;
+            padding: 11px 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #addButton {
+            background: #2563eb;
+            color: white;
+        }
+
+        #addButton:hover {
+            background: #1d4ed8;
+        }
+
+        #taskList {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+        }
+
+        #taskList li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        #taskList li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        #taskList li.completed span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        .delete-button {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .delete-button:hover {
+            background: #fecaca;
+        }
+
+        #emptyMessage {
+            text-align: center;
+            color: #64748b;
+            margin: 22px 0 5px;
+        }
+
+        .note {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>My To-Do List</h1>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a task..."
+                aria-label="Enter a task"
+            >
+            <button id="addButton">Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+        <p id="emptyMessage">No tasks yet. Add your first task!</p>
+        <p class="note">Your tasks are saved in this browser.</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
